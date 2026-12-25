@@ -1,0 +1,130 @@
+!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myanmar HD</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #b00000;
+    padding: 18px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.back {
+    display: inline-block;
+    color: white;
+    background: #b00000;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.poster {
+    width: 100%;
+    height: 230px;
+    background: linear-gradient(135deg, #330000, #111);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+h2 {
+    color: #ff3333;
+    margin-bottom: 8px;
+}
+
+.category {
+    color: #aaa;
+}
+
+.description {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+.episode {
+    background: #252525;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 7px;
+    cursor: pointer;
+    border-left: 4px solid red;
+}
+
+.episode:active {
+    background: #b00000;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Myanmar HD</header>
+
+<div class="container">
+
+<a class="back" href="index.html">← နောက်သို့</a>
+
+<div class="poster" id="poster">🎬</div>
+
+<h2 id="animeName">Anime အမည်</h2>
+
+<p class="category" id="animeCategory">အမျိုးအစား</p>
+
+<h3>ဇာတ်လမ်းအကျဉ်း</h3>
+
+<div class="description">
+ဒီနေရာမှာ Anime ဇာတ်လမ်းအကျဉ်းကို ထည့်သွင်းဖော်ပြနိုင်ပါတယ်။
+</div>
+
+<h3>ဇာတ်လမ်းတွဲများ</h3>
+
+<div id="episodeList">
+    <div class="episode">Episode 1</div>
+    <div class="episode">Episode 2</div>
+    <div class="episode">Episode 3</div>
+</div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name") || "Anime အမည်";
+const poster = params.get("poster") || "🎬";
+const category = params.get("category") || "အမျိုးအစား";
+
+document.getElementById("animeName").textContent = name;
+document.getElementById("poster").textContent = poster;
+document.getElementById("animeCategory").textContent = category;
+
+document.title = name + " - ANIME VIP";
+</script>
+
+</body>
+</html>
