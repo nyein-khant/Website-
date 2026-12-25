@@ -1,3 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME VIP</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191919;
+  padding: 18px;
+  border-bottom: 2px solid red;
+}
+
+.logo {
+  color: #ff2020;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.search {
+  padding: 15px;
+}
+
+.search input {
+  width: 100%;
+  padding: 13px;
+  background: #222;
+  border: 1px solid #ff2020;
+  border-radius: 7px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+h2 {
+  color: #ff3030;
+  padding: 15px;
+  font-size: 19px;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 12px;
+  overflow-x: auto;
+}
+
+.categories button {
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  padding: 9px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: red;
+  border-color: red;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.movie {
+  background: #202020;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+.poster {
+  height: 155px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  background: linear-gradient(145deg,#610000,#151515);
+}
+
+.movie:nth-child(2) .poster {
+  background: linear-gradient(145deg,#152e64,#111);
+}
+
+.movie:nth-child(3) .poster {
+  background: linear-gradient(145deg,#5b3300,#111);
+}
+
+.movie:nth-child(4) .poster {
+  background: linear-gradient(145deg,#35115b,#111);
+}
+
+.movie:nth-child(5) .poster {
+  background: linear-gradient(145deg,#07523c,#111);
+}
+
+.movie:nth-child(6) .poster {
+  background: linear-gradient(145deg,#642044,#111);
+}
+
+.movie p {
+  padding: 9px 5px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.movie small {
+  display: block;
+  color: #ff4545;
+  text-align: center;
+  padding-bottom: 9px;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  border-top: 1px solid #333;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ANIME VIP</div>
+
+  <nav>
+    <a href="index.html">ပင်မစာမျက်နှာ</a>
+    <a href="#">ဇာတ်ကားများ</a>
+    <a href="#">ဇာတ်လမ်းတွဲများ</a>
+    <a href="#">အသစ်ထွက်</a>
+  </nav>
+</header>
+
+<div class="search">
+  <input
+    type="text"
+    id="search"
+    placeholder="Anime ဇာတ်ကား ရှာရန်..."
+  >
+</div>
+
+<h2>🔥 နောက်ဆုံးထွက် Anime များ</h2>
+
+<div class="categories">
+  <button class="active" onclick="filterMovies('အားလုံး',this)">အားလုံး</button>
+  <button onclick="filterMovies('အက်ရှင်',this)">အက်ရှင်</button>
+  <button onclick="filterMovies('အချစ်',this)">အချစ်</button>
+  <button onclick="filterMovies('စိတ်ကူးယဉ်',this)">စိတ်ကူးယဉ်</button>
+</div>
+
+<div class="movies" id="movies">
+
+  <div class="movie"
+    onclick="openAnime('နတ်ဘုရားများ၏ တိုက်ပွဲ','⚔️','အက်ရှင်')">
+    <div class="poster">⚔️</div>
+    <p>နတ်ဘုရားများ၏ တိုက်ပွဲ</p>
+    <small>အက်ရှင်</small>
+  </div>
+
+  <div class="movie"
+    onclick="openAnime('အရိပ်ဘုရင်','👑','အက်ရှင်')">
+    <div class="poster">👑</div>
+    <p>အရိပ်ဘုရင်</p>
+    <small>အက်ရှင်</small>
+  </div>
+
+  <div class="movie"
+    onclick="openAnime('နဂါးသူရဲကောင်း','🐉','စိတ်ကူးယဉ်')">
+    <div class="poster">🐉</div>
+    <p>နဂါးသူရဲကောင်း</p>
+    <small>စိတ်ကူးယဉ်</small>
+  </div>
+
+  <div class="movie"
+    onclick="openAnime('မှော်ပညာကျောင်းတော်','✨','စိတ်ကူးယဉ်')">
+    <div class="poster">✨</div>
+    <p>မှော်ပညာကျောင်းတော်</p>
+    <small>စိတ်ကူးယဉ်</small>
+  </div>
+
+  <div class="movie"
+    onclick="openAnime('အချစ်၏ ကမ္ဘာ','❤️','အချစ်')">
+    <div class="poster">❤️</div>
+    <p>အချစ်၏ ကမ္ဘာ</p>
+    <small>အချစ်</small>
+  </div>
+
+  <div class="movie"
+    onclick="openAnime('နောက်ဆုံးသူရဲကောင်း','🔥','အက်ရှင်')">
+    <div class="poster">🔥</div>
+    <p>နောက်ဆုံးသူရဲကောင်း</p>
+    <small>အက်ရှင်</small>
   </div>
 
 </div>
