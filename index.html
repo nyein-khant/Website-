@@ -1,0 +1,71 @@
+  </div>
+
+</div>
+
+<div class="empty" id="empty">
+  ရှာဖွေထားသော Anime မတွေ့ပါ။
+</div>
+
+<footer>
+  © 2026 ANIME VIP
+  <p>All Rights Reserved</p>
+</footer>
+
+<script>
+
+const search = document.getElementById("search");
+const movies = document.querySelectorAll(".movie");
+const empty = document.getElementById("empty");
+
+let selectedCategory = "အားလုံး";
+
+function showMovies() {
+  let count = 0;
+  const keyword = search.value.toLowerCase();
+
+  movies.forEach(movie => {
+    const name = movie.querySelector("p").textContent.toLowerCase();
+    const category = movie.querySelector("small").textContent;
+
+    const matchName = name.includes(keyword);
+    const matchCategory =
+      selectedCategory === "အားလုံး" ||
+      category === selectedCategory;
+
+    if (matchName && matchCategory) {
+      movie.style.display = "";
+      count++;
+    } else {
+      movie.style.display = "none";
+    }
+  });
+
+  empty.style.display = count === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", showMovies);
+
+function filterMovies(category,button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  showMovies();
+}
+
+function openAnime(name,poster,category) {
+  const url = "detail.html?name=" +
+    encodeURIComponent(name) +
+    "&poster=" + encodeURIComponent(poster) +
+    "&category=" + encodeURIComponent(category);
+
+  window.location.href = url;
+}
+
+</script>
+
+</body>
+</html>
